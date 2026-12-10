@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.1.1
+
+2026-12-10
+
+| Kind | Component | Change |
+|---|---|---|
+| fixed | [Button](/docs/components/button) | A full-width button showing loading or success stays centred in its container when the container changes width afterwards (a resized window, a turned phone). It kept the margins measured when it shrank to its circle, so it ran past a narrower container and sat off centre in a wider one. |
+
 ## 0.1.0
 
 2026-11-20 to 2026-12-08

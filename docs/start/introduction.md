@@ -1,6 +1,6 @@
 # Introduction
 
-Tweensmith is a motion-first component library for React and Expo. Its movement starts from named springs. Each component publishes its props, states, presets and tested ranges as data, and a local MCP server hands that data to your coding agent.
+Tweensmith is a motion-first component library for React. Its movement starts from named springs. Each component publishes its props, states, presets and tested ranges as data, and a local MCP server hands that data to your coding agent.
 
 These docs cover the 56 free components for the web. [See them all](/docs/components).
 

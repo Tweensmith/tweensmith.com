@@ -2,7 +2,7 @@
 
 > Motion-first React components, free and open source. Each one publishes its props, states, presets and tested ranges as data, and a local MCP server hands that data to your coding agent.
 
-These are the docs of the free web components, version 0.1.0: 56 components in 6 categories. Every page is plain Markdown at the address listed. The same data is served by the local MCP server (`list_categories`, `list_components`, `search_components`, `get_component`, `get_preview`, `get_recipe`, `get_design_tokens`, `get_guidelines`). For a component's props, states, presets and keys, read its page below (21 KB at most) or call `get_component` with `detail: "reference"` (26 KB at most); the full reply carries the source and runs from 59 to 252 KB. Expo app patterns are a preview and are not documented here.
+These are the docs of the free web components, version 0.1.1: 56 components in 6 categories. Every page is plain Markdown at the address listed. The same data is served by the local MCP server (`list_categories`, `list_components`, `search_components`, `get_component`, `get_preview`, `get_recipe`, `get_design_tokens`, `get_guidelines`). For a component's props, states, presets and keys, read its page below (21 KB at most) or call `get_component` with `detail: "reference"` (26 KB at most); the full reply carries the source and runs from 59 to 252 KB. Expo app patterns are a preview and are not documented here.
 
 ## Start
 

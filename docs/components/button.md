@@ -116,6 +116,7 @@ A native button named by `label` or its text (pass `aria-label` when children ar
 
 ## Changelog
 
+- 0.1.1 (2026-12-10), fixed: A full-width button showing loading or success stays centred in its container when the container changes width afterwards (a resized window, a turned phone). It kept the margins measured when it shrank to its circle, so it ran past a narrower container and sat off centre in a wider one.
 - 0.1.0 (2026-12-01), changed: `priority` and `menuLabel`, which Button Group reads from its child buttons, are now props of Button, so `<Button priority={2}>` inside a group compiles under TypeScript. A button outside a group ignores them, and they no longer land on the element as attributes there (React used to warn about `menuLabel`). Nothing else about the button changed.
 - 0.1.0 (2026-11-30), changed: The record types `onClick`'s event as React's own, `React.MouseEvent<HTMLButtonElement>`, which is what it always received, and says that with `href` it is the link's. It was typed with the browser's event, which refused a handler written the usual React way in strict TypeScript. Nothing in the component changed.
 - 0.1.0 (2026-11-30), motion: The loading morph shrinks from the button's own width instead of dropping to a sliver first, and coming back from the tick no longer overshoots and pushes what is beside it.

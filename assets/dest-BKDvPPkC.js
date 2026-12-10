@@ -1,0 +1,1 @@
+import{j as e,Y as n}from"./site-DWvwrtUb.js";const r=o=>!!(o.live&&(o.href||o.command)),i=(o,t)=>o.command.replace("{slug}",t);function m({className:o=""}){return e.jsx(n,{note:"not live",className:"mono gt__not"+(o?" "+o:""),children:"Not live yet"})}export{m as N,i as c,r as i};
