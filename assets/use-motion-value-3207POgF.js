@@ -1,0 +1,1 @@
+import{ad as n,ap as u,r as t,aq as c}from"./site-B1SF_OLM.js";function f(o){const e=n(()=>u(o)),{isStatic:s}=t.useContext(c);if(s){const[,a]=t.useState(o);t.useEffect(()=>e.on("change",a),[])}return e}export{f as u};
