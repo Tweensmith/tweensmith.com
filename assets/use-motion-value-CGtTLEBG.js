@@ -1,0 +1,1 @@
+import{ai as n,ak as u,r as t,al as c}from"./static-f5xwqS9p.js";function i(o){const e=n(()=>u(o)),{isStatic:s}=t.useContext(c);if(s){const[,a]=t.useState(o);t.useEffect(()=>e.on("change",a),[])}return e}export{i as u};

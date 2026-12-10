@@ -1,0 +1,1 @@
+import{j as e,a0 as n}from"./static-f5xwqS9p.js";const r=o=>!!(o.live&&(o.href||o.command)),a=(o,t)=>o.command.replace("{slug}",t);function i({className:o=""}){return e.jsx(n,{note:"not live",className:"mono gt__not"+(o?" "+o:""),children:"Not live yet"})}export{i as N,a as c,r as i};

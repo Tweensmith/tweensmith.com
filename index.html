@@ -25,10 +25,13 @@
       html { background: #0b0b0e; color: #f2f2f5; }
       html[data-mode="light"] { background: #efebe2; color: #121214; }
       body { margin: 0; }
+      /* the page as HTML, for readers that run no JavaScript (src/lib/static.js): hidden once the mode script has run, or wherever scripts run, since the page is drawn over it */
+      html[data-mode] #root[data-static] { display: none; }
+      @media (scripting: enabled) { #root[data-static] { display: none; } }
     </style>
-    <script type="module" crossorigin src="./assets/main-Cg3sBKeA.js"></script>
-    <link rel="modulepreload" crossorigin href="./assets/site-DWvwrtUb.js">
-    <link rel="stylesheet" crossorigin href="./assets/site-DoG3g6CK.css">
+    <script type="module" crossorigin src="./assets/main-67oavivC.js"></script>
+    <link rel="modulepreload" crossorigin href="./assets/static-f5xwqS9p.js">
+    <link rel="stylesheet" crossorigin href="./assets/static-C9DDsywu.css">
     <link rel="stylesheet" crossorigin href="./assets/main-BrT2pMsb.css">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2064%2064%22%20role%3D%22img%22%20aria-label%3D%22Tweensmith%22%3E%3Ctitle%3ETweensmith%3C%2Ftitle%3E%3Cstyle%3Esvg%7Bcolor%3A%231a1a1c%7D%40media%20(prefers-color-scheme%3Adark)%7Bsvg%7Bcolor%3A%23f5f5f7%7D%7D%3C%2Fstyle%3E%3Cpath%20fill%3D%22currentColor%22%20d%3D%22M20.25%205.09C22.05%205.02%2023.85%205.01%2025.65%205C26.52%205%2027.39%205%2028.25%205C28.72%205%2029.19%205%2029.65%205C30.17%205%2030.55%205.01%2031.01%205.27C31.36%205.48%2031.62%205.78%2031.82%206.14C32.07%206.59%2032.07%206.99%2032.12%207.49C32.16%207.96%2032.22%208.42%2032.28%208.88C32.34%209.35%2032.3%209.82%2032.1%2010.25C31.91%2010.63%2031.64%2010.9%2031.29%2011.11C30.89%2011.36%2030.48%2011.59%2030.08%2011.83C29.28%2012.31%2028.49%2012.8%2027.71%2013.31C21.66%2017.27%2016.29%2022.11%2011.45%2027.46C10.87%2028.11%2010.3%2028.75%209.73%2029.41C9.42%2029.76%209.12%2030.12%208.82%2030.48C8.49%2030.87%208.22%2031.14%207.71%2031.29C6.87%2031.55%205.91%2031.26%205.4%2030.53C5.12%2030.14%205.01%2029.68%205%2029.21C4.99%2028.74%205%2028.27%205%2027.81C5%2026.01%205%2024.21%205.03%2022.41C5.06%2020.61%205.11%2018.8%205.29%2017.01C5.66%2013.43%206.51%209.69%209.67%207.52C12.61%205.5%2016.77%205.21%2020.25%205.09ZM33.53%2017.09C34.15%2017.09%2034.73%2017.3%2035.15%2017.76C35.33%2017.97%2035.44%2018.19%2035.58%2018.43C35.75%2018.72%2035.92%2019.01%2036.09%2019.29C36.73%2020.31%2037.44%2021.29%2038.2%2022.21C38.97%2023.14%2039.79%2024.01%2040.67%2024.83C41.12%2025.24%2041.57%2025.62%2042.04%2026C42.59%2026.46%2043%2026.9%2043.07%2027.65C43.14%2028.25%2042.87%2028.82%2042.65%2029.38C42.44%2029.94%2042.22%2030.5%2041.99%2031.05C41.5%2032.22%2040.98%2033.38%2040.43%2034.52C39.36%2036.74%2038.14%2038.9%2036.81%2040.98C34.18%2045.07%2031.06%2048.87%2027.66%2052.34C25.93%2054.11%2024.15%2055.8%2022.3%2057.45C22.11%2057.63%2021.91%2057.81%2021.71%2057.98C21.46%2058.2%2021.21%2058.44%2020.93%2058.61C20.35%2058.95%2019.82%2058.9%2019.18%2058.87C17.91%2058.8%2016.65%2058.69%2015.39%2058.5C9.66%2057.64%206.67%2055.07%205.61%2049.29C5.5%2048.7%205.42%2048.1%205.35%2047.51C5.32%2047.24%205.29%2046.98%205.27%2046.71C5.24%2046.4%205.18%2046.02%205.2%2045.71C5.25%2045.04%205.57%2044.62%205.94%2044.1C6.32%2043.55%206.71%2043.01%207.1%2042.47C8.55%2040.47%2010.03%2038.49%2011.57%2036.57C14.67%2032.72%2017.98%2029.04%2021.61%2025.69C23.42%2024.02%2025.31%2022.42%2027.28%2020.94C28.24%2020.21%2029.22%2019.51%2030.22%2018.84C30.72%2018.51%2031.22%2018.18%2031.72%2017.86C32.3%2017.49%2032.82%2017.08%2033.53%2017.09ZM49.85%2030.62C50.35%2030.55%2050.74%2030.71%2051.22%2030.85C51.66%2030.99%2052.11%2031.11%2052.57%2031.22C53.47%2031.44%2054.4%2031.62%2055.32%2031.75C55.78%2031.81%2056.24%2031.86%2056.71%2031.9C57.21%2031.95%2057.61%2032%2058.04%2032.28C58.45%2032.54%2058.73%2032.91%2058.88%2033.36C59.04%2033.81%2059%2034.28%2059%2034.75C59%2036.62%2059%2038.49%2058.98%2040.36C58.97%2042.22%2058.93%2044.1%2058.8%2045.96C58.53%2049.6%2057.85%2053.67%2054.84%2056.1C52.01%2058.39%2047.69%2058.75%2044.18%2058.9C42.31%2058.97%2040.44%2058.99%2038.57%2058.99C37.64%2059%2036.7%2059%2035.77%2059C35.31%2059%2034.82%2059.02%2034.37%2058.99C33.86%2058.95%2033.49%2058.78%2033.1%2058.45C32.36%2057.81%2032.14%2056.79%2032.63%2055.92C32.84%2055.54%2033.25%2055.18%2033.54%2054.86C33.86%2054.52%2034.17%2054.17%2034.49%2053.82C35.74%2052.43%2036.93%2051%2038.09%2049.53C40.39%2046.59%2042.45%2043.45%2044.25%2040.18C45.15%2038.55%2045.99%2036.87%2046.75%2035.17C47.13%2034.31%2047.49%2033.45%2047.84%2032.59C48.01%2032.16%2048.15%2031.69%2048.46%2031.34C48.81%2030.93%2049.32%2030.68%2049.85%2030.62Z%22%3E%3C%2Fpath%3E%3Ccircle%20cx%3D%2250%22%20cy%3D%2214%22%20r%3D%229%22%20fill%3D%22currentColor%22%3E%3C%2Fcircle%3E%3C%2Fsvg%3E">
     <meta property="og:type" content="website">
@@ -44,7 +47,330 @@
     <meta name="twitter:card" content="summary_large_image">
   </head>
   <body>
-    <div id="root"></div>
-    <noscript>Tweensmith is a library of motion-first React components. This page demonstrates them live and needs JavaScript.</noscript>
+    <div id="root" data-static><div data-ts-mode="light" class="page"><a class="skip" href="#main">Skip to content</a>
+<div class="top top--menu" id="top"><header class="ts-mm sitemenu" data-sticky="false" data-layout="bar" data-tight="false"><nav class="ts-mm__bar" aria-label="Main"><span class="ts-mm__brand"><a class="top__logo" href="#top" aria-label="Tweensmith, top of page"><span role="img" aria-label=""></span>Tweensmith</a>
+</span><a class="ts-mm__link" data-mm-id="pro" href="#pro"><span class="navpro"><span class="navpro__pin" aria-hidden="true"></span><span class="navpro__word">Pro</span></span></a>
+<span class="ts-mm__actions"><a class="key key--sm key--gh" href="https://github.com/Tweensmith/tweensmith" aria-label="GitHub repository"><span class="key__label"><span>GitHub</span></span></a>
+</span></nav>
+</header>
+</div>
+<main id="main" tabindex="-1"><section class="hero" aria-labelledby="hero-title"><div class="hero__in"><div class="fresh"><a class="fresh__pill" href="/docs/components/drawer/" aria-label="New: Drawer. Also new: Date Field, Date Picker, Slider, Swatch Group, Mode Switch, Hex Field, Swatch, Text, Carousel, List, Section Nav.">New: Drawer. Also new: Date Field, Date Picker, Slider, Swatch Group, Mode Switch, Hex Field, Swatch, Text, Carousel, List, Section Nav.</a>
+</div>
+<div class="say"><h1 id="hero-title" class="say__line say__line--turn" aria-label="A design system for AI agents."><span class="say__turn" aria-hidden="true"><span class="say__lead">A design system </span><!--$--><span class="ts-setting say__strong say__ink"><span class="ts-setting__layer" aria-hidden="true"></span><span class="ts-setting__flow"><span class="ts-setting__tail">for AI agents.</span><span class="ts-setting__caret" aria-hidden="true"></span></span><span class="ts-setting__live ts-sr" aria-live="off"></span></span><!--/$--></span></h1>
+</div>
+<div class="hero__row"><div class="hero__copy"><p class="hero__sub">A motion-first component library for React and Expo.</p>
+<div class="hero__actions"><a class="key key--gh" href="https://github.com/Tweensmith/tweensmith" aria-label="GitHub repository"><span class="key__label"><span>GitHub</span></span></a>
+</div>
+</div>
+</div>
+<ul class="tools" role="list" aria-label="Connect your agent"><li><a class="tool" href="/docs/agents/mcp/claude-code/" target="_blank" rel="noopener" aria-label="Connect Claude Code (opens in a new tab)" title="Claude Code"><span class="tool__ride"></span>Claude Code</a>
+</li>
+<li><a class="tool" href="/docs/agents/mcp/cursor/" target="_blank" rel="noopener" aria-label="Connect Cursor (opens in a new tab)" title="Cursor"><span class="tool__ride"></span>Cursor</a>
+</li>
+<li><a class="tool" href="/docs/agents/mcp/codex/" target="_blank" rel="noopener" aria-label="Connect Codex (opens in a new tab)" title="Codex"><span class="tool__ride"></span>Codex</a>
+</li>
+<li><a class="tool" href="/docs/agents/mcp/opencode/" target="_blank" rel="noopener" aria-label="Connect OpenCode (opens in a new tab)" title="OpenCode"><span class="tool__ride"></span>OpenCode</a>
+</li>
+</ul>
+</div>
+</section>
+<section class="section lv" id="specimens" aria-labelledby="specimens-h"><header class="live__head"><h2 id="specimens-h" class="section__title">Six moments from the free set.<!-- --> <span class="muted">Each one already finished.</span></h2>
+</header>
+<div class="lvd-hold"><!--$--><div data-ts-mode="light" class="lvd"><figure class="lvd__item"><figcaption class="lvd__cap">Number Ticker, Progress</figcaption>
+</figure>
+<figure class="lvd__item"><figcaption class="lvd__cap">Button</figcaption>
+</figure>
+<figure class="lvd__item"><figcaption class="lvd__cap">Switch</figcaption>
+</figure>
+<figure class="lvd__item"><figcaption class="lvd__cap">OTP Input</figcaption>
+</figure>
+<figure class="lvd__item"><figcaption class="lvd__cap">Toast Stack</figcaption>
+</figure>
+<figure class="lvd__item"><figcaption class="lvd__cap">Rating, Tag Input</figcaption>
+</figure>
+</div>
+<!--/$--></div>
+</section>
+<div id="agent"><!--$--><!--/$--></div>
+<section class="section fr" id="catalogue" aria-labelledby="cat-h"><div><!--$--><header class="fr__head"><h2 id="cat-h" class="section__title">56 free components.<!-- --> <span class="muted">Open source, and yours to keep.</span></h2>
+</header>
+<ul class="frow__plain"><li>Button</li>
+<li>Button Group</li>
+<li>Copy Button</li>
+<li>Icon Toolbar</li>
+<li>Checkbox</li>
+<li>Choice Cards</li>
+<li>Combobox</li>
+<li>Date Field</li>
+<li>Date Picker</li>
+<li>Field</li>
+<li>Hex Field</li>
+<li>Mode Switch</li>
+<li>OTP Input</li>
+<li>Password Field</li>
+<li>Radio Group</li>
+<li>Range Slider</li>
+<li>Rating</li>
+<li>Segmented Control</li>
+<li>Select</li>
+<li>Slider</li>
+<li>Stepper</li>
+<li>Swatch Group</li>
+<li>Switch</li>
+<li>Tag Input</li>
+<li>Text Field</li>
+<li>Textarea</li>
+<li>Alert Banner</li>
+<li>Badge</li>
+<li>Badge Counter</li>
+<li>Empty State</li>
+<li>Kbd</li>
+<li>Loader</li>
+<li>Progress</li>
+<li>Skeleton</li>
+<li>Toast Stack</li>
+<li>Drawer</li>
+<li>Dropdown Menu</li>
+<li>Modal</li>
+<li>Popover</li>
+<li>Tooltip</li>
+<li>Breadcrumbs</li>
+<li>Liquid Tabs</li>
+<li>Page Header</li>
+<li>Pagination</li>
+<li>Section Nav</li>
+<li>Tabs</li>
+<li>Accordion / FAQ</li>
+<li>Avatar</li>
+<li>Avatar Group</li>
+<li>Card</li>
+<li>Carousel</li>
+<li>List</li>
+<li>Number Ticker</li>
+<li>Separator</li>
+<li>Swatch</li>
+<li>Text</li>
+</ul>
+<!--/$--></div>
+</section>
+<section class="section bf" id="brief" aria-labelledby="brief-h"><div><!--$--><header class="bf__head"><h2 id="brief-h" class="section__title">Your agent reads the kit first.<!-- --> <span class="muted">Then it builds from finished parts.</span></h2>
+</header>
+<div class="ts-tabs bf__jobs" data-size="md" data-surface="pill" data-orient="horizontal"><div class="ts-tabs__frame"><div class="ts-tabs__bar"><div class="ts-tabs__scroll"><div class="ts-tabs__list"><span class="ts-tabs__hov" aria-hidden="true"><span class="ts-tabs__fill"><span></span><span></span><span></span></span></span><span class="ts-tabs__ind" aria-hidden="true"><span></span><span></span><span></span></span><span class="tab"><span class="ts-tabs__face"><span class="ts-tabs__lbl">Choose a plan</span></span></span> <span class="tab"><span class="ts-tabs__face"><span class="ts-tabs__lbl">Add skill tags</span></span></span> <span class="tab"><span class="ts-tabs__face"><span class="ts-tabs__lbl">Show an upload</span></span></span> <span class="tab"><span class="ts-tabs__face"><span class="ts-tabs__lbl">Rate a recipe</span></span></span> </div>
+</div>
+</div>
+</div>
+</div>
+<div class="bf__frame"><div data-ts-mode="dark" class="bf__session" aria-label="The agent&#x27;s calls to the Tweensmith MCP server for: Let people choose a plan." role="region"><div class="bf__log"><p class="bf__ask">Let people choose a plan.</p>
+<ol class="bf__calls" role="list"><li class="bcall"><div class="bcall__head"><span class="bcall__dot" data-done="" aria-hidden="true"></span><code class="mono bcall__tool">search_components</code> <span class="mono bcall__kb">13 KB</span></div>
+<div class="mono bcall__args">“let people choose a plan”</div>
+<div class="bcall__answer"><p>5 matches. First: Choice Cards</p>
+</div>
+</li>
+<li class="bcall"><div class="bcall__head"><span class="bcall__dot" data-done="" aria-hidden="true"></span><code class="mono bcall__tool">get_component</code> <span class="mono bcall__kb">10 KB</span></div>
+<div class="mono bcall__args">“choice-cards”, reference</div>
+<div class="bcall__answer"><p>24 props, 5 states: default, hover, focus, selected, disabled</p>
+</div>
+</li>
+<li class="bcall"><div class="bcall__head"><span class="bcall__dot" data-done="" aria-hidden="true"></span><code class="mono bcall__tool">get_component</code> <span class="mono bcall__kb">90 KB</span></div>
+<div class="mono bcall__args">“choice-cards”, in full</div>
+<div class="bcall__answer"><p>5 files</p>
+<ul class="bcall__chips" role="list"><li class="mono">choice-cards/index.jsx</li>
+<li class="mono">_shared/field.jsx</li>
+<li class="mono">_shared/icons.jsx</li>
+<li class="mono">_shared/theme.jsx</li>
+<li class="mono">_shared/themes.js</li>
+</ul>
+</div>
+</li>
+</ol>
+</div>
+</div>
+</div>
+<div data-ts-mode="dark" class="bcon"><div class="ts-tabs bcon__tabs" data-size="md" data-surface="line" data-orient="horizontal"><div class="ts-tabs__frame"><div class="ts-tabs__bar"><div class="ts-tabs__scroll"><div class="ts-tabs__list"><span class="ts-tabs__hov" aria-hidden="true"><span class="ts-tabs__fill"><span></span><span></span><span></span></span></span><span class="ts-tabs__ind" aria-hidden="true"><span></span><span></span><span></span></span><span class="tab"><span class="ts-tabs__face"><span class="ts-tabs__lbl">Claude Code</span></span></span> <span class="tab"><span class="ts-tabs__face"><span class="ts-tabs__lbl">Cursor</span></span></span> <span class="tab"><span class="ts-tabs__face"><span class="ts-tabs__lbl">Codex</span></span></span> <span class="tab"><span class="ts-tabs__face"><span class="ts-tabs__lbl">OpenCode</span></span></span> </div>
+</div>
+</div>
+<div class="ts-tabs__panes"><div id="_R_a5e_-panel-0" class="ts-tabs__panel" data-role="in"><div class="bcon__line"><code class="mono bcon__cmd">claude mcp add tweensmith -- npx -y @tweensmith/mcp@latest</code><div class="ts-copy is-compact bcon__copy"><span class="ts-sr" aria-live="polite"></span></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!--/$--></div>
+</section>
+<section class="section gt" id="get" aria-labelledby="get-h"><div><!--$--><header class="gt__head"><h2 id="get-h" class="section__title">One command.<!-- --> <span class="muted">The source lands in your project.</span></h2>
+</header>
+<div><div data-ts-mode="dark" class="gline"><p class="mono gline__cmd"><span class="gline__pre">npx shadcn@latest add https://tweensmith.com/<wbr/>r/</span><span class="gline__tail"><span class="gline__name">button</span><span class="gline__pre gline__post">.json</span></span></p>
+<div class="ts-copy is-compact gline__copy"><span class="ts-sr" aria-live="polite"></span></div>
+</div>
+</div>
+<ul class="gline__others" role="list"><li><a class="gline__other" href="https://github.com/Tweensmith/tweensmith" title="The free components as open source: source, tokens, guidelines and the checker.">GitHub</a>
+</li>
+<li><a class="gline__other" href="/docs/" title="A page per component: props, states, keyboard, motion.">Docs</a>
+</li>
+<li><a class="gline__other" href="/docs/agents/mcp/" title="The free part of Brief, the agent kit: a local server your agent asks for components, ranges and recipes.">Brief MCP</a>
+</li>
+<li><a class="gline__other" href="/llms.txt" title="A map of the docs as plain text, which an agent can read without a server.">llms.txt</a>
+</li>
+</ul>
+<!--/$--></div>
+</section>
+<section class="section pw" id="pro" aria-labelledby="pro-h"><div><!--$--><div class="pwb" aria-hidden="true"><div class="pwb__in"><div class="pwb__ground"></div>
+<div class="pwb__pivot"></div>
+<div class="pwb__beam"><div class="pwb__bar"></div>
+<div class="pwp" data-id="ticks"></div>
+<div class="pwp" data-id="wave"></div>
+<div class="pwp" data-id="toggle"></div>
+<div class="pwp" data-id="grid"></div>
+<div class="pwp" data-id="dial" data-round="true"></div>
+<div class="pwp" data-id="wheel"></div>
+<div class="pwp" data-id="line"></div>
+<div class="pwp" data-id="find"></div>
+<div class="pwp" data-id="bars"></div>
+<div class="pwp__hit"></div>
+<div class="pwp__hit"></div>
+<div class="pwp__hit"></div>
+<div class="pwp__hit"></div>
+<div class="pwp__hit"></div>
+<div class="pwp__hit"></div>
+<div class="pwp__hit"></div>
+<div class="pwp__hit"></div>
+<div class="pwp__hit"></div>
+</div>
+</div>
+</div>
+<div class="pwsay"><h2 id="pro-h" class="section__title">Tweensmith<!-- --> <span class="pwtag"><span class="pwtag__in"><span class="pwtag__pin" aria-hidden="true"></span><span class="pwtag__word">Pro</span></span></span><span class="sr">.</span> <span class="muted">A larger set, coming soon.</span></h2>
+</div>
+<div></div>
+<!--/$--></div>
+</section>
+<section class="section qs" id="faq" aria-labelledby="faq-h"><div><!--$--><div class="qslist"><h2 id="faq-h" class="section__title">Asked before you install.<!-- --> <span class="muted">Straight answers.</span></h2>
+<dl class="qslist__plain"><div><dt>What is free?</dt>
+<dd>56 web components, released as open source under the MIT licence. Every one of them runs on this page, in the row above.</dd>
+</div>
+<div><dt>Can I install it today?</dt>
+<dd>Yes. One command adds a component&#x27;s source to your project, and the docs page for each component has it. The source is also on GitHub.</dd>
+</div>
+<div><dt>What is Pro?</dt>
+<dd>A larger set of components that is not released yet. This page presents the free set.</dd>
+</div>
+<div><dt>Does it work in React Native or Expo?</dt>
+<dd>Not as a kit yet. 18 app patterns for Expo exist as a preview, such as a bottom sheet, a swipe card stack and a story viewer. They are not part of this release; a native core follows the web one.</dd>
+</div>
+<div><dt>Are the components customisable?</dt>
+<dd>Every component reads its colours, radii and type from --ts-* variables, and the kit ships colour presets in light and dark. The motion is the part that stays the same.</dd>
+</div>
+<div><dt>Does it work without an agent?</dt>
+<dd>Yes. They are React components with props. The metadata that helps an agent (intents, prop ranges, presets, states) is also what the gallery&#x27;s controls are built from.</dd>
+</div>
+<div><dt>Which React and Motion versions?</dt>
+<dd>The components run on React 19 and Motion 14, styled with plain CSS on variables, with no Tailwind.</dd>
+</div>
+<div><dt>What does reduced motion do?</dt>
+<dd>Most components switch to a still or near-still path when your system asks for reduced motion, and this page does too.</dd>
+</div>
+</dl>
+</div>
+<!--/$--></div>
+</section>
+<section class="clr" id="close" aria-labelledby="cta-wrap-h" data-mode="light"><div class="clr__in"><h2 id="cta-wrap-h" class="sr">Get the free components</h2>
+<div><!--$--><section class="ts-cta" data-kind="field" data-assure="" aria-labelledby="cta_R_16pe_"><div class="ts-cta-band"><div class="ts-cta-grid"><div><div class="ts-cta-copy"><p class="ts-cta-eyebrow">Tweensmith</p>
+<div><h3 id="cta_R_16pe_" class="ts-cta-h">Start with the free set.</h3>
+</div>
+<p class="ts-cta-sub">56 free components, each with the metadata your agent needs to tune it.</p>
+</div>
+</div>
+<div class="ts-cta-actions"><div><span class="ts-cta-target"><span class="ts-sr" aria-live="polite"></span></span><span></span></div>
+</div>
+<div><ul class="ts-cta-assure" aria-label="What you get"><li>56 web components, free</li>
+<li>Open source, MIT licence</li>
+<li>Works with or without an agent</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+<!--/$--></div>
+<div class="clr__zone" aria-hidden="true"></div>
+</div>
+<span class="clr__mark" aria-hidden="true"></span></section>
+<div class="foot"><!--$--><footer class="ts-ft" data-layout="curtain" data-mode="static"><div class="ts-ft-track"><div class="ts-ft-spacer" aria-hidden="true"></div>
+<div class="ts-ft-in"><div class="ts-ft-main"><div class="ts-ft-brand"><a class="ts-ft-logo" href="#top"><span class="ts-ft-mark"><span role="img" aria-label="Tweensmith, top of page"></span></span>Tweensmith</a>
+<p class="ts-ft-statement">Motion-first components for React that publish their presets, states and prop ranges to your agent.</p>
+</div>
+<div class="ts-ft-cols"><nav class="ts-ft-col" aria-labelledby="_R_19e_-h-product"><h2 id="_R_19e_-h-product" class="ts-ft-colh">Product</h2>
+<ul class="ts-ft-links"><li><a class="ts-ft-link" href="#specimens"><span class="ts-ft-link-t">Live components</span></a>
+</li>
+<li><a class="ts-ft-link" href="#catalogue"><span class="ts-ft-link-t">The free set</span></a>
+</li>
+<li><a class="ts-ft-link" href="#pro"><span class="ts-ft-link-t">Pro</span></a>
+</li>
+<li><a class="ts-ft-link" href="/blog/"><span class="ts-ft-link-t">Blog</span></a>
+</li>
+</ul>
+</nav>
+<nav class="ts-ft-col" aria-labelledby="_R_19e_-h-agents"><h2 id="_R_19e_-h-agents" class="ts-ft-colh">Agents</h2>
+<ul class="ts-ft-links"><li><a class="ts-ft-link" href="/docs/agents/"><span class="ts-ft-link-t">Brief</span></a>
+</li>
+<li><a class="ts-ft-link" href="/mcp/"><span class="ts-ft-link-t">MCP</span></a>
+</li>
+<li><a class="ts-ft-link" href="/llms.txt"><span class="ts-ft-link-t">llms.txt</span></a>
+</li>
+<li><a class="ts-ft-link" href="#agent"><span class="ts-ft-link-t">What your agent receives</span></a>
+</li>
+</ul>
+</nav>
+<nav class="ts-ft-col" aria-labelledby="_R_19e_-h-docs"><h2 id="_R_19e_-h-docs" class="ts-ft-colh">Docs</h2>
+<ul class="ts-ft-links"><li><a class="ts-ft-link" href="/docs/start/introduction/"><span class="ts-ft-link-t">Introduction</span></a>
+</li>
+<li><a class="ts-ft-link" href="/docs/components/"><span class="ts-ft-link-t">Components</span></a>
+</li>
+<li><a class="ts-ft-link" href="/docs/start/install/"><span class="ts-ft-link-t">Install</span></a>
+</li>
+<li><a class="ts-ft-link" href="/docs/start/theme/"><span class="ts-ft-link-t">Theme</span></a>
+</li>
+<li><a class="ts-ft-link" href="/docs/start/first-component/"><span class="ts-ft-link-t">First component</span></a>
+</li>
+<li><a class="ts-ft-link" href="/docs/foundations/motion/"><span class="ts-ft-link-t">Motion</span></a>
+</li>
+<li><a class="ts-ft-link" href="/docs/foundations/accessibility/"><span class="ts-ft-link-t">Accessibility</span></a>
+</li>
+<li><a class="ts-ft-link" href="/docs/changelog/"><span class="ts-ft-link-t">Changelog</span></a>
+</li>
+</ul>
+</nav>
+<nav class="ts-ft-col" aria-labelledby="_R_19e_-h-open"><h2 id="_R_19e_-h-open" class="ts-ft-colh">Open source</h2>
+<ul class="ts-ft-links"><li><a class="ts-ft-link" href="https://github.com/Tweensmith/tweensmith"><span class="ts-ft-link-t">GitHub repository</span><span class="ts-sr"> (external site)</span></a>
+</li>
+<li><a class="ts-ft-link" href="https://github.com/Tweensmith/tweensmith/blob/HEAD/CONTRIBUTING.md"><span class="ts-ft-link-t">Contributing</span><span class="ts-sr"> (external site)</span></a>
+</li>
+<li><a class="ts-ft-link" href="https://github.com/Tweensmith/tweensmith/blob/HEAD/LICENSE"><span class="ts-ft-link-t">Licence (MIT)</span><span class="ts-sr"> (external site)</span></a>
+</li>
+<li><a class="ts-ft-link" href="https://github.com/Tweensmith/tweensmith/blob/HEAD/SECURITY.md"><span class="ts-ft-link-t">Security</span><span class="ts-sr"> (external site)</span></a>
+</li>
+<li><a class="ts-ft-link" href="https://github.com/Tweensmith/tweensmith/blob/HEAD/CODE_OF_CONDUCT.md"><span class="ts-ft-link-t">Code of conduct</span><span class="ts-sr"> (external site)</span></a>
+</li>
+</ul>
+</nav>
+</div>
+</div>
+<div class="ts-ft-util"><ul class="ts-ft-social" aria-label="Elsewhere"><li><a class="ts-ft-soc" href="https://x.com/tweensmith" aria-label="Tweensmith on X" title="Tweensmith on X">Tweensmith on X</a>
+</li>
+<li><a class="ts-ft-soc" href="https://github.com/Tweensmith" aria-label="Tweensmith on GitHub" title="Tweensmith on GitHub">Tweensmith on GitHub</a>
+</li>
+</ul>
+<div class="ts-ft-prefs"><div role="radiogroup" aria-label="Appearance" class="ts-ft-appear"><span class="ts-ft-thumb" aria-hidden="true"></span></div>
+</div>
+</div>
+<div class="ts-ft-legal"><p class="ts-ft-copy">© <!-- -->2026<!-- --> <!-- -->Tweensmith<!-- --> </p>
+</div>
+</div>
+</div>
+<div class="ts-ft-edge" aria-hidden="true"></div>
+</footer>
+<!--/$--></div>
+</main>
+<div class="cursor" aria-hidden="true"><i></i><b></b></div>
+</div></div>
   </body>
 </html>

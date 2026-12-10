@@ -1,1 +1,0 @@
-import{ae as n,ag as u,r as t,ah as c}from"./site-DWvwrtUb.js";function f(e){const o=n(()=>u(e)),{isStatic:s}=t.useContext(c);if(s){const[,a]=t.useState(e);t.useEffect(()=>o.on("change",a),[])}return o}export{f as u};
