@@ -1,1 +1,0 @@
-import{j as s}from"./static-f5xwqS9p.js";function r({title:e,sub:a,actions:c}){return s.jsxs("header",{className:"sc-head",children:[s.jsxs("div",{className:"sc-head__t",children:[s.jsx("h3",{children:e}),s.jsx("p",{children:a})]}),s.jsx("div",{className:"sc-head__act",children:c})]})}export{r as H};
