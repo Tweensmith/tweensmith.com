@@ -13,7 +13,7 @@
       <guid isPermaLink="true">https://tweensmith.com/blog/what-your-agent-can-ask/</guid>
       <pubDate>Fri, 11 Dec 2026 00:00:00 GMT</pubDate>
       <category>Agents</category>
-      <description>The MCP server runs on your machine and answers your coding agent in data: which component fits, its props and their ranges, its source. How to connect it, and the order to call its tools in.</description>
+      <description>Tweensmith's MCP server runs on your machine and answers your coding agent in data: which React component fits, its props and their ranges, its source.</description>
     </item>
   </channel>
 </rss>
