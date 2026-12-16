@@ -4,6 +4,22 @@ A skill is a file a coding agent reads before it starts work. This one tells the
 
 ## Add it
 
+One command saves the skill into your project. With npm:
+
+```bash
+npx skills add tweensmith/tweensmith
+```
+
+Or with the GitHub CLI:
+
+```bash
+gh skill install tweensmith/tweensmith tweensmith --agent claude-code
+```
+
+Run from Claude Code, the first finds the agent itself; the second names it. For another agent, pass its name: `-a <agent>` or `--agent <agent>`. Both take the skill from the public repository.
+
+To save the file by hand instead:
+
 **Claude Code.** Save the file in your project as `.claude/skills/tweensmith/SKILL.md`. Claude Code finds it there when it next starts in that project.
 
 **Codex.** Save the file in your project as `.agents/skills/tweensmith/SKILL.md`. Codex finds it there when it next starts in that project.
