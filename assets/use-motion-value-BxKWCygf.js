@@ -1,1 +1,0 @@
-import{ak as n,ao as u,r as t,ap as c}from"./static-CBA2FlKx.js";function f(o){const e=n(()=>u(o)),{isStatic:s}=t.useContext(c);if(s){const[,a]=t.useState(o);t.useEffect(()=>e.on("change",a),[])}return e}export{f as u};

@@ -1,0 +1,1 @@
+import{u as i}from"./use-motion-value-event-N4mlOBMN.js";import{u}from"./use-motion-value-CpnVMO_T.js";import{a8 as a}from"./static-bHsRHGm9.js";function f(t){const e=u(t.getVelocity()),o=()=>{const s=t.getVelocity();e.set(s),s&&a.update(o)};return i(t,"change",()=>{a.update(o,!1,!0)}),e}export{f as u};
