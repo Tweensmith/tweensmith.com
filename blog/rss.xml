@@ -6,7 +6,47 @@
     <atom:link href="https://tweensmith.com/blog/rss.xml" rel="self" type="application/rss+xml" />
     <description>How Tweensmith is made, written down as we build it. Tweensmith is a motion-first component library for React.</description>
     <language>en</language>
-    <lastBuildDate>Fri, 11 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <lastBuildDate>Thu, 24 Dec 2026 00:00:00 GMT</lastBuildDate>
+    <item>
+      <title>Three ways to get a component into your project</title>
+      <link>https://tweensmith.com/blog/install-react-component/</link>
+      <guid isPermaLink="true">https://tweensmith.com/blog/install-react-component/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Guides</category>
+      <description>Install a React component three ways: your coding agent copies it in, the registry adds it, or you unpack it by hand. What goes where, then the Theme.</description>
+    </item>
+    <item>
+      <title>A drawer you can throw</title>
+      <link>https://tweensmith.com/blog/drawer-you-can-throw/</link>
+      <guid isPermaLink="true">https://tweensmith.com/blog/drawer-you-can-throw/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Guides</category>
+      <description>A React drawer that measures distance alone misses a flick and closes a bottom sheet you meant to lower. How release speed and stops decide where it lands.</description>
+    </item>
+    <item>
+      <title>Twelve micro-interactions that earn their place</title>
+      <link>https://tweensmith.com/blog/micro-interactions/</link>
+      <guid isPermaLink="true">https://tweensmith.com/blog/micro-interactions/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Guides</category>
+      <description>Twelve React micro-interactions from free components, each live on the page: what each one tells the person, the numbers behind it, and when to leave it out.</description>
+    </item>
+    <item>
+      <title>Reduced motion, without switching everything off</title>
+      <link>https://tweensmith.com/blog/reduced-motion/</link>
+      <guid isPermaLink="true">https://tweensmith.com/blog/reduced-motion/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Guides</category>
+      <description>What prefers-reduced-motion asks of a React app, three answers that go wrong, and the pattern that keeps every change of state visible without the travel.</description>
+    </item>
+    <item>
+      <title>A sign-in screen with every state on one page</title>
+      <link>https://tweensmith.com/blog/sign-in-screen/</link>
+      <guid isPermaLink="true">https://tweensmith.com/blog/sign-in-screen/</guid>
+      <pubDate>Thu, 24 Dec 2026 00:00:00 GMT</pubDate>
+      <category>Guides</category>
+      <description>A React login form is easy until the password is wrong. The lockout, the emailed code and the slow request, all built into one screen from free parts.</description>
+    </item>
     <item>
       <title>What your agent can ask Tweensmith</title>
       <link>https://tweensmith.com/blog/what-your-agent-can-ask/</link>

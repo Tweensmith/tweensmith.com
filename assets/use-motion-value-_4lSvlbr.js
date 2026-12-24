@@ -1,0 +1,1 @@
+import{ai as n,aj as u,r as t,ak as c}from"./static-DFxbrzIa.js";function i(o){const e=n(()=>u(o)),{isStatic:s}=t.useContext(c);if(s){const[,a]=t.useState(o);t.useEffect(()=>e.on("change",a),[])}return e}export{i as u};
