@@ -13,7 +13,7 @@ Use next to anything people paste elsewhere: commands, keys, invite links, coupo
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/copy-button/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -22,7 +22,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "copy-button" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/copy-button.json`. [Set it up first](/docs/start/install#from-the-registry), and see [the import paths](/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/copy-button`. [Set it up first](/docs/start/install#from-the-registry), and see [the import paths](/docs/start/install#import-paths).
 
 ## Usage
 

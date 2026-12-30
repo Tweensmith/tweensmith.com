@@ -11,7 +11,7 @@ Use for 2–6 peer views: dashboard sections, settings panes, pricing period swi
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/liquid-tabs/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/media.js`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -20,7 +20,7 @@ Hero component: art-directed, carries its own stage colours.
 
 With the MCP server: `get_component { "slug": "liquid-tabs" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/liquid-tabs.json`. [Set it up first](/docs/start/install#from-the-registry), and see [the import paths](/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/liquid-tabs`. [Set it up first](/docs/start/install#from-the-registry), and see [the import paths](/docs/start/install#import-paths).
 
 ## Usage
 

@@ -208,7 +208,7 @@ Set up Tweensmith in this project. It is a library of React components that live
 2. Connect the Tweensmith MCP server to the client you run in, for this user, under the name tweensmith: the command is npx -y @tweensmith/mcp@latest. It needs Node 20 or newer.
 3. In a temporary folder, run npm pack @tweensmith/mcp@latest and unpack the file it makes. The folder in it, named package, holds every free component. If the server only answers after a restart, say so, and until then read guidelines.md there, and each component's meta.json.
 4. If your client loads skills from a folder, download https://tweensmith.com/docs/SKILL.md into it as tweensmith/SKILL.md. Save the file itself, not a summary of it.
-5. This project needs React 18 or 19 and motion. Install only what is missing.
+5. This project needs React 18 or 19 and motion 14. Install only what is missing.
 6. From the unpacked package, copy components/_shared and components/button, with their .d.ts files and without meta.json, into src/components if there is a src folder, else into components. Put the package's LICENSE and release.json in _shared. Leave the files as they are. If either name is taken there, stop and ask me.
 7. Put one Theme with `page` around the whole app, with the mode the app is in now, light or dark. If it follows the system, use light and tell me. In the Next.js App Router it is the body of the root layout: <Theme as="body" page>. Around it goes <MotionConfig reducedMotion="user"> from motion/react.
 8. The Theme is now the page. A new Next.js project's app/globals.css can stay as it came. In any other stylesheet, take out what would limit or paint around it: a width, border, margin or background on html, body or the root element, such as a starter's index.css has. Keep the layout by moving those rules to an element inside the Theme. Delete prefers-color-scheme rules and set color-scheme to the Theme's mode. Inside the Theme, colours become var(--ts-ink), var(--ts-ink2) and the rest; outside it those variables are not set. Leave no rule on bare elements that would reach into a component.
@@ -220,7 +220,7 @@ Tell me what you changed and what I have to do myself. From here on, ask the twe
 ## What your project needs
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 All three, whichever way you get the files: the layouts below import `motion` themselves. The registry adds it to `package.json` only with the first component that names it. A component that needs another package says so on its own page.
@@ -271,10 +271,16 @@ If the project has no `components.json`, save this one at its top first. `css` i
 }
 ```
 
-Then add a component by its address:
+Then add a component by its name:
 
 ```bash
-npx shadcn@latest add https://tweensmith.com/r/button.json
+npx shadcn@latest add @tweensmith/button
+```
+
+The first add also writes the registry's address into `components.json`, under `registries`. If your version of the tool is older and cannot find the name, give it the address:
+
+```bash
+npx shadcn add https://tweensmith.com/r/button.json
 ```
 
 The component, and every component it is built from, goes into `components/tweensmith`, inside `src` if the project has one. The packages it needs are installed with it, among them `@tweensmith/runtime`, which holds the Theme, the other shared files and the licence text.
@@ -1531,7 +1537,7 @@ Use for any words of your own that sit beside the kit's components: a page title
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/text/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -1540,7 +1546,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "text" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/text.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/text`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -1661,7 +1667,7 @@ Use for any titled block on a screen: a settings section, an order summary, a si
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/card/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -1670,7 +1676,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "card" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/card.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/card`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -1881,7 +1887,7 @@ Use to show a colour, not to choose one: a brand page, a list of tokens, a colou
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/swatch/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`, `components/swatch/core.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -1890,7 +1896,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "swatch" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/swatch.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/swatch`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -2020,7 +2026,7 @@ Use between two groups that need a visible break: sections of a card or menu, si
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/separator/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -2029,7 +2035,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "separator" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/separator.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/separator`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -2124,7 +2130,7 @@ Use for 2–6 peer views: dashboard sections, settings panes, pricing period swi
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/liquid-tabs/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/media.js`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -2133,7 +2139,7 @@ Hero component: art-directed, carries its own stage colours.
 
 With the MCP server: `get_component { "slug": "liquid-tabs" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/liquid-tabs.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/liquid-tabs`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -2248,7 +2254,7 @@ Use for every clickable action. One primary per view; secondary and ghost for th
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/button/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -2257,7 +2263,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "button" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/button.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/button`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -2384,7 +2390,7 @@ Use for two to about eight actions that belong to one thing (a record, a view, a
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/button-group/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`, `components/button/index.jsx`, `components/dropdown-menu/index.jsx`, `components/_shared/overlay.jsx`, `components/_shared/menu.jsx`, `components/_shared/media.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -2393,7 +2399,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "button-group" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/button-group.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/button-group`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -2517,7 +2523,7 @@ Use for groups of compact actions: text editors, canvas tools, card action rows,
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/icon-toolbar/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -2526,7 +2532,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "icon-toolbar" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/icon-toolbar.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/icon-toolbar`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -2638,7 +2644,7 @@ Use next to anything people paste elsewhere: commands, keys, invite links, coupo
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/copy-button/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -2647,7 +2653,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "copy-button" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/copy-button.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/copy-button`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -2750,7 +2756,7 @@ Use Field around a control the kit does not draw itself (your own <input>, a nat
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/field/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`, `components/_shared/rolling-number.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -2759,7 +2765,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "field" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/field.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/field`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -2983,7 +2989,7 @@ Use for any single-line text entry: email, name, search, URL, phone, a password 
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/text-field/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -2992,7 +2998,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "text-field" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/text-field.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/text-field`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -3131,7 +3137,7 @@ Use on verify-your-email/phone and 2FA screens. Check the code in `onComplete(co
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/otp-input/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -3140,7 +3146,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "otp-input" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/otp-input.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/otp-input`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -3270,7 +3276,7 @@ Use for text that can run past one line: a bio, a message, a comment, a long ans
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/textarea/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -3279,7 +3285,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "textarea" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/textarea.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/textarea`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -3418,7 +3424,7 @@ Use wherever someone types a password. To create or change one, keep the meter a
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/password-field/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -3427,7 +3433,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "password-field" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/password-field.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/password-field`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -3564,7 +3570,7 @@ Use where someone types or pastes one exact colour: a brand colour in settings, 
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/hex-field/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`, `components/swatch/index.jsx`, `components/swatch/core.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -3573,7 +3579,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "hex-field" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/hex-field.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/hex-field`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -3699,7 +3705,7 @@ Use for a setting that takes effect as soon as it flips (notifications, dark mod
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/switch/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -3708,7 +3714,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "switch" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/switch.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/switch`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -3820,7 +3826,7 @@ Use a Checkbox for a choice that applies when the form is saved: accept the term
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/checkbox/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -3829,7 +3835,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "checkbox" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/checkbox.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/checkbox`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -3992,7 +3998,7 @@ Use for one choice out of a few (two to six) where every option should stay visi
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/radio-group/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -4001,7 +4007,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "radio-group" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/radio-group.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/radio-group`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -4138,7 +4144,7 @@ Use for two to five short options that change a view or a setting in place (Mont
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/segmented-control/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -4147,7 +4153,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "segmented-control" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/segmented-control.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/segmented-control`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -4279,7 +4285,7 @@ Use where the reader chooses how the whole interface looks: a navbar, a footer, 
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/mode-switch/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -4288,7 +4294,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "mode-switch" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/mode-switch.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/mode-switch`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -4426,7 +4432,7 @@ Use for one value (or several, with `multiple`) out of a list too long to show a
 ## Install
 
 ```bash
-npm i motion react react-dom @base-ui/react   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom @base-ui/react   # React 18 or 19, motion 14
 ```
 
 Files: `components/select/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`, `components/_shared/overlay.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -4435,7 +4441,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "select" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/select.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/select`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -4578,7 +4584,7 @@ Use to choose one colour from a few that you offer (about three to twelve): a la
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/swatch-group/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`, `components/swatch/index.jsx`, `components/swatch/core.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -4587,7 +4593,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "swatch-group" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/swatch-group.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/swatch-group`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -4721,7 +4727,7 @@ Use when people choose from a list by typing: an assignee among hundreds, a city
 ## Install
 
 ```bash
-npm i motion react react-dom @base-ui/react   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom @base-ui/react   # React 18 or 19, motion 14
 ```
 
 Files: `components/combobox/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`, `components/_shared/overlay.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -4730,7 +4736,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "combobox" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/combobox.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/combobox`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -4902,7 +4908,7 @@ Use when options need a sentence of explanation (plans, roles, delivery methods)
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/choice-cards/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`, `components/_shared/field.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -4911,7 +4917,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "choice-cards" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/choice-cards.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/choice-cards`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -5036,7 +5042,7 @@ Use for small bounded quantities (guests, seats, items in cart). Give it `label`
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/stepper/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`, `components/_shared/rolling-number.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -5045,7 +5051,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "stepper" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/stepper.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/stepper`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -5162,7 +5168,7 @@ Use for reviews and quick feedback. Give it `label` (or `aria-label`), then `val
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/rating/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -5171,7 +5177,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "rating" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/rating.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/rating`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -5288,7 +5294,7 @@ Use for one number on a scale where the place matters more than the exact digits
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/slider/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`, `components/_shared/track.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -5297,7 +5303,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "slider" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/slider.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/slider`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -5444,7 +5450,7 @@ Use in filter panels for numeric ranges (price, size, year). Set `min`, `max`, `
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/range-slider/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -5453,7 +5459,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "range-slider" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/range-slider.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/range-slider`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -5576,7 +5582,7 @@ Use for free-form lists (skills, topics, recipients, keywords). Pass `value` + `
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/tag-input/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`, `components/_shared/overlay.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -5585,7 +5591,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "tag-input" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/tag-input.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/tag-input`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -5720,7 +5726,7 @@ Use `mode="range"` for stays, bookings and reporting periods, `single` for one d
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/date-picker/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -5729,7 +5735,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "date-picker" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/date-picker.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/date-picker`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -5885,7 +5891,7 @@ Use for a date someone already knows and wants to type: a date of birth, an expi
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/date-field/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`, `components/_shared/track.js`, `components/popover/index.jsx`, `components/_shared/overlay.jsx`, `components/date-picker/index.jsx`, `components/_shared/media.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -5894,7 +5900,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "date-field" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/date-field.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/date-field`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -6038,7 +6044,7 @@ Mount <ToastStack fixed /> once at the app root, then call toast({ title, descri
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/toast-stack/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -6047,7 +6053,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "toast-stack" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/toast-stack.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/toast-stack`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -6167,7 +6173,7 @@ Use for page-level state that persists until handled (billing, quota, outages, a
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/alert-banner/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -6176,7 +6182,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "alert-banner" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/alert-banner.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/alert-banner`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -6312,7 +6318,7 @@ Use determinate whenever you know the fraction: pass `value` (and `max` if it is
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/progress/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`, `components/_shared/rolling-number.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -6321,7 +6327,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "progress" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/progress.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/progress`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -6429,7 +6435,7 @@ Match the skeleton to the real layout, not a generic grey box. Wrap your content
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/skeleton/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -6438,7 +6444,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "skeleton" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/skeleton.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/skeleton`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -6540,7 +6546,7 @@ Say why it's empty and give exactly one primary action. Pass `title`, `descripti
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/empty-state/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`, `components/button/index.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -6549,7 +6555,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "empty-state" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/empty-state.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/empty-state`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -6657,7 +6663,7 @@ Wrap the element the count belongs to: <BadgeCounter count={unread} label="Notif
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/badge-counter/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`, `components/_shared/rolling-number.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -6666,7 +6672,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "badge-counter" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/badge-counter.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/badge-counter`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -6776,7 +6782,7 @@ Use for a short word or two that labels or classifies something (a status on a r
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/badge/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -6785,7 +6791,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "badge" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/badge.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/badge`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -6929,7 +6935,7 @@ Use wherever a shortcut is named: in running text, a menu item, a tooltip, a but
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/kbd/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -6938,7 +6944,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "kbd" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/kbd.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/kbd`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -7073,7 +7079,7 @@ Prefer Progress when you know the fraction, Skeleton when you know the layout. U
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/loader/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -7082,7 +7088,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "loader" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/loader.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/loader`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -7160,7 +7166,7 @@ Use for short, focused tasks that block the page (invite, confirm, edit one thin
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/modal/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`, `components/_shared/overlay.jsx`, `components/button/index.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -7169,7 +7175,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "modal" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/modal.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/modal`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -7318,7 +7324,7 @@ Use for secondary tasks that keep page context (cart, filters, details, navigati
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/drawer/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`, `components/_shared/art.jsx`, `components/_shared/overlay.jsx`, `components/button/index.jsx`, `components/_shared/media.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -7327,7 +7333,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "drawer" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/drawer.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/drawer`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -7484,7 +7490,7 @@ Use for a list of actions behind one button (row actions, an overflow menu). Pas
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/dropdown-menu/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`, `components/_shared/overlay.jsx`, `components/_shared/menu.jsx`, `components/_shared/media.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -7493,7 +7499,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "dropdown-menu" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/dropdown-menu.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/dropdown-menu`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -7624,7 +7630,7 @@ Use for light, dismissable content tied to one element (a profile card, quick se
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/popover/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`, `components/_shared/overlay.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -7633,7 +7639,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "popover" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/popover.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/popover`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -7752,7 +7758,7 @@ Use for a short name or hint on a control that has no room for visible text: an 
 ## Install
 
 ```bash
-npm i motion react react-dom @base-ui/react   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom @base-ui/react   # React 18 or 19, motion 14
 ```
 
 Files: `components/tooltip/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`, `components/_shared/overlay.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -7761,7 +7767,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "tooltip" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/tooltip.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/tooltip`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -7890,7 +7896,7 @@ Use for two to about eight sections of one page or panel that share a place (Ove
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/tabs/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -7899,7 +7905,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "tabs" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/tabs.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/tabs`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -8022,7 +8028,7 @@ Use at the top of a page inside an app (a record, a list, a settings page) under
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/page-header/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -8031,7 +8037,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "page-header" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/page-header.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/page-header`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -8181,7 +8187,7 @@ Use on pages three or more levels deep. Pass `items` ({ label, href, icon? }, ro
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/breadcrumbs/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`, `components/_shared/overlay.jsx`, `components/_shared/menu.jsx`, `components/_shared/page.jsx`, `components/_shared/art.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -8190,7 +8196,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "breadcrumbs" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/breadcrumbs.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/breadcrumbs`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -8302,7 +8308,7 @@ Use when people need to reach a specific page or share a page link. Pass the num
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/pagination/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`, `components/_shared/rolling-number.jsx`, `components/_shared/page.jsx`, `components/_shared/art.jsx`, `components/_shared/media.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -8311,7 +8317,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "pagination" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/pagination.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/pagination`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -8426,7 +8432,7 @@ Use beside or above one long page whose sections a reader moves between: a setti
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/section-nav/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -8435,7 +8441,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "section-nav" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/section-nav.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/section-nav`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -8570,7 +8576,7 @@ Use for the everyday lists an app is made of: people, settings, files, recent it
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/list/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -8579,7 +8585,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "list" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/list.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/list`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -8808,7 +8814,7 @@ In carry mode it travels the true distance like a mechanical counter (9 → 0 ca
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/number-ticker/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/page.jsx`, `components/_shared/icons.jsx`, `components/_shared/art.jsx`, `components/_shared/chart.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -8817,7 +8823,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "number-ticker" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/number-ticker.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/number-ticker`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -8935,7 +8941,7 @@ Use for one person or team beside their name: comment authors, a "shared with" r
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/avatar/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -8944,7 +8950,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "avatar" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/avatar.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/avatar`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -9067,7 +9073,7 @@ Pass `people` as an array of { id, name, src, initials, color, presence, href or
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/avatar-group/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/media.js`, `components/_shared/page.jsx`, `components/_shared/icons.jsx`, `components/_shared/art.jsx`, `components/_shared/rolling-number.jsx`, `components/_shared/chart.jsx`, `components/_shared/overlay.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -9076,7 +9082,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "avatar-group" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/avatar-group.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/avatar-group`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -9197,7 +9203,7 @@ Pass your questions in `items` ({ id?, q or title, a or content, disabled? }, wi
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/accordion/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`, `components/_shared/rolling-number.jsx`, `components/_shared/media.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -9206,7 +9212,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "accordion" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/accordion.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/accordion`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 
@@ -9355,7 +9361,7 @@ Use for a handful of things of the same kind that do not all need to be seen at 
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/carousel/index.jsx`, `components/button/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`, `components/_shared/track.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -9364,7 +9370,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "carousel" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/carousel.json`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/carousel`. [Set it up first](https://tweensmith.com/docs/start/install#from-the-registry), and see [the import paths](https://tweensmith.com/docs/start/install#import-paths).
 
 ## Usage
 

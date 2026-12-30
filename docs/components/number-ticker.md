@@ -13,7 +13,7 @@ In carry mode it travels the true distance like a mechanical counter (9 → 0 ca
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/number-ticker/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/page.jsx`, `components/_shared/icons.jsx`, `components/_shared/art.jsx`, `components/_shared/chart.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -22,7 +22,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "number-ticker" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/number-ticker.json`. [Set it up first](/docs/start/install#from-the-registry), and see [the import paths](/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/number-ticker`. [Set it up first](/docs/start/install#from-the-registry), and see [the import paths](/docs/start/install#import-paths).
 
 ## Usage
 

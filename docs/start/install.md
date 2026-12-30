@@ -11,7 +11,7 @@ Set up Tweensmith in this project. It is a library of React components that live
 2. Connect the Tweensmith MCP server to the client you run in, for this user, under the name tweensmith: the command is npx -y @tweensmith/mcp@latest. It needs Node 20 or newer.
 3. In a temporary folder, run npm pack @tweensmith/mcp@latest and unpack the file it makes. The folder in it, named package, holds every free component. If the server only answers after a restart, say so, and until then read guidelines.md there, and each component's meta.json.
 4. If your client loads skills from a folder, download https://tweensmith.com/docs/SKILL.md into it as tweensmith/SKILL.md. Save the file itself, not a summary of it.
-5. This project needs React 18 or 19 and motion. Install only what is missing.
+5. This project needs React 18 or 19 and motion 14. Install only what is missing.
 6. From the unpacked package, copy components/_shared and components/button, with their .d.ts files and without meta.json, into src/components if there is a src folder, else into components. Put the package's LICENSE and release.json in _shared. Leave the files as they are. If either name is taken there, stop and ask me.
 7. Put one Theme with `page` around the whole app, with the mode the app is in now, light or dark. If it follows the system, use light and tell me. In the Next.js App Router it is the body of the root layout: <Theme as="body" page>. Around it goes <MotionConfig reducedMotion="user"> from motion/react.
 8. The Theme is now the page. A new Next.js project's app/globals.css can stay as it came. In any other stylesheet, take out what would limit or paint around it: a width, border, margin or background on html, body or the root element, such as a starter's index.css has. Keep the layout by moving those rules to an element inside the Theme. Delete prefers-color-scheme rules and set color-scheme to the Theme's mode. Inside the Theme, colours become var(--ts-ink), var(--ts-ink2) and the rest; outside it those variables are not set. Leave no rule on bare elements that would reach into a component.
@@ -23,7 +23,7 @@ Tell me what you changed and what I have to do myself. From here on, ask the twe
 ## What your project needs
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 All three, whichever way you get the files: the layouts below import `motion` themselves. The registry adds it to `package.json` only with the first component that names it. A component that needs another package says so on its own page.
@@ -74,10 +74,16 @@ If the project has no `components.json`, save this one at its top first. `css` i
 }
 ```
 
-Then add a component by its address:
+Then add a component by its name:
 
 ```bash
-npx shadcn@latest add https://tweensmith.com/r/button.json
+npx shadcn@latest add @tweensmith/button
+```
+
+The first add also writes the registry's address into `components.json`, under `registries`. If your version of the tool is older and cannot find the name, give it the address:
+
+```bash
+npx shadcn add https://tweensmith.com/r/button.json
 ```
 
 The component, and every component it is built from, goes into `components/tweensmith`, inside `src` if the project has one. The packages it needs are installed with it, among them `@tweensmith/runtime`, which holds the Theme, the other shared files and the licence text.

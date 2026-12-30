@@ -13,7 +13,7 @@ Use on pages three or more levels deep. Pass `items` ({ label, href, icon? }, ro
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/breadcrumbs/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/icons.jsx`, `components/_shared/overlay.jsx`, `components/_shared/menu.jsx`, `components/_shared/page.jsx`, `components/_shared/art.jsx`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -22,7 +22,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "breadcrumbs" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/breadcrumbs.json`. [Set it up first](/docs/start/install#from-the-registry), and see [the import paths](/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/breadcrumbs`. [Set it up first](/docs/start/install#from-the-registry), and see [the import paths](/docs/start/install#import-paths).
 
 ## Usage
 

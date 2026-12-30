@@ -13,7 +13,7 @@ Use to choose one colour from a few that you offer (about three to twelve): a la
 ## Install
 
 ```bash
-npm i motion react react-dom   # React 18 or 19, motion >= 11
+npm i motion@14 react react-dom   # React 18 or 19, motion 14
 ```
 
 Files: `components/swatch-group/index.jsx`, `components/_shared/theme.jsx`, `components/_shared/themes.js`, `components/_shared/field.jsx`, `components/_shared/icons.jsx`, `components/swatch/index.jsx`, `components/swatch/core.js`. Their TypeScript declarations (`.d.ts`) come with them.
@@ -22,7 +22,7 @@ Reads only --ts-* CSS variables. Wrap the app (or a section) in <Theme preset mo
 
 With the MCP server: `get_component { "slug": "swatch-group" }` returns these files with this page's data.
 
-From the registry: `npx shadcn@latest add https://tweensmith.com/r/swatch-group.json`. [Set it up first](/docs/start/install#from-the-registry), and see [the import paths](/docs/start/install#import-paths).
+From the registry: `npx shadcn@latest add @tweensmith/swatch-group`. [Set it up first](/docs/start/install#from-the-registry), and see [the import paths](/docs/start/install#import-paths).
 
 ## Usage
 
